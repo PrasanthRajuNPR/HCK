@@ -13,6 +13,7 @@ const userSchema = new mongoose.Schema({
   currentStreak: { type: Number, default: 0 },
   lastActiveDate: { type: Date, default: null },
   onboardingComplete: { type: Boolean, default: false },
+  enrolledCourses: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Course' }],
 }, { timestamps: true });
 
 userSchema.pre('save', async function (next) {

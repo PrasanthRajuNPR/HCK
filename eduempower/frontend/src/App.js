@@ -10,6 +10,15 @@ import PlannerPage from './pages/PlannerPage';
 import ProgressPage from './pages/ProgressPage';
 import ChatPage from './pages/ChatPage';
 import './index.css';
+import Courses from './pages/Courses';
+import CourseDetail from "./pages/CourseDetail";
+import PDFReader from "./pages/PDFReader"
+import QuizSetupPage from "./pages/QuizSetupPage "
+import QuizPage from "./pages/QuizPage";
+import QuizResultPage from "./pages/QuizResultPage";
+import QuizHistoryPage from "./pages/QuizHistoryPage";
+
+
 
 const ProtectedRoute = ({ children }) => {
   const { user, loading } = useAuth();
@@ -37,6 +46,15 @@ function AppRoutes() {
       <Route path="/planner/:roadmapId" element={<ProtectedRoute><PlannerPage /></ProtectedRoute>} />
       <Route path="/progress" element={<ProtectedRoute><ProgressPage /></ProtectedRoute>} />
       <Route path="/chat" element={<ProtectedRoute><ChatPage /></ProtectedRoute>} />
+      {/* FIX: Route path changed to lowercase "/courses" for consistency */}
+      <Route path="/courses" element={<ProtectedRoute><Courses /></ProtectedRoute>} />
+      {/* FIX: CourseDetail wrapped in ProtectedRoute so auth is enforced */}
+      <Route path="/course/:courseId" element={<ProtectedRoute><CourseDetail /></ProtectedRoute>} />
+      <Route path="/pdf-reader" element={<PDFReader />} />
+      <Route path="/quiz-setup"          element={<ProtectedRoute><QuizSetupPage /></ProtectedRoute>} />
+      <Route path="/quiz"                element={<ProtectedRoute><QuizPage /></ProtectedRoute>} />
+      <Route path="/quiz-result"         element={<ProtectedRoute><QuizResultPage /></ProtectedRoute>} />
+      <Route path="/quiz-history"        element={<ProtectedRoute><QuizHistoryPage /></ProtectedRoute>} />
     </Routes>
   );
 }

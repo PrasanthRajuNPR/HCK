@@ -8,3 +8,4 @@ router.get('/:roadmapId', protect, getPlannerByRoadmap);
 router.patch('/:plannerId/task/:taskId', protect, updateTask);
 
 module.exports = router;
+ 

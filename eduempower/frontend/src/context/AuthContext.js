@@ -48,7 +48,12 @@ export const AuthProvider = ({ children }) => {
 
   const refreshUser = async () => {
     const res = await API.get('/auth/me');
-    setUser(res.data);
+    // ✅ Make sure enrolledCourses are stored as strings for proper comparison
+    const userData = res.data;
+    if (userData.enrolledCourses) {
+      userData.enrolledCourses = userData.enrolledCourses.map((id) => id.toString());
+    }
+    setUser(userData);
   };
 
   return (
